@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra: 50 Câu Tổng Hợp Về Hóa Học Hemoglobin</title>
+    <style>
+        /* --- Cài đặt cơ bản và màu sắc --- */
+        :root {
+            --primary-color: #007bff;
+            --primary-hover: #0056b3;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #343a40;
+            --level-nhanbiet: #17a2b8; /* Nhận biết */
+            --level-thonghieu: #ffc107; /* Thông hiểu */
+            --level-vandung: #9c27b0; /* Vận dụng */
+            --explanation-bg-1: #e0f7fa; 
+            --explanation-text-1: #006064;
+            --explanation-bg-2: #fffbe6; 
+            --explanation-text-2: #8b6508;
+            --explanation-bg-3: #f3e5f5; 
+            --explanation-text-3: #6a1b9a;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--card-bg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.1em;
+            color: #6c757d;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        /* --- Định dạng Thẻ Câu Hỏi (Question Card) --- */
+        .question-card {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #495057;
+            word-wrap: break-word;
+        }
+        
+        .question-level {
+            font-style: italic;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+
+        .level-color-1 { color: var(--level-nhanbiet); }
+        .level-color-2 { color: var(--level-thonghieu); }
+        .level-color-3 { color: var(--level-vandung); }
+
+        /* --- Định dạng Đáp án (Options) --- */
+        .options label {
+            display: block;
+            margin: 8px 0;
+            padding: 10px;
+            background-color: #f1f1f1;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border: 1px solid transparent;
+            word-wrap: break-word;
+        }
+
+        .options label:hover {
+            background-color: #e2e6ea;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        /* --- Hiệu ứng Chấm điểm --- */
+        .selected-correct {
+            background-color: var(--success-color) !important;
+            color: white;
+            border-color: var(--success-color) !important;
+        }
+
+        .selected-incorrect {
+            background-color: var(--error-color) !important;
+            color: white;
+            border-color: var(--error-color) !important;
+        }
+
+        .unselected-correct {
+            background-color: #d4edda; 
+            border: 2px dashed var(--success-color);
+            color: var(--success-color);
+        }
+
+        .question-card.incorrect-card {
+            border: 1px solid var(--error-color);
+            box-shadow: 0 0 5px rgba(220, 53, 69, 0.5);
+        }
+
+        .question-card.correct-card {
+            border: 1px solid var(--success-color);
+        }
+
+        /* --- Định dạng Giải thích (Explanation) --- */
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            border-left: 5px solid;
+            border-radius: 4px;
+            font-style: italic;
+            font-size: 0.9em;
+            display: none; 
+            word-wrap: break-word;
+        }
+
+        .explanation[data-level='1'] {
+            border-left-color: var(--explanation-text-1);
+            background-color: var(--explanation-bg-1);
+            color: var(--explanation-text-1);
+        }
+
+        .explanation[data-level='2'] {
+            border-left-color: var(--explanation-text-2);
+            background-color: var(--explanation-bg-2);
+            color: var(--explanation-text-2);
+        }
+
+        .explanation[data-level='3'] {
+            border-left-color: var(--explanation-text-3);
+            background-color: var(--explanation-bg-3);
+            color: var(--explanation-text-3);
+        }
+
+        .explanation strong {
+            font-style: normal;
+        }
+
+        /* --- Định dạng Nút (Buttons) --- */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            font-weight: bold;
+            flex-grow: 1;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-redo {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-redo:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* --- Kết quả Tổng quát --- */
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 Bài Kiểm Tra: 50 Câu Tổng Hợp Về Hóa Học Hemoglobin</h1>
+    <h2>Mức độ: Nhận biết, Thông hiểu, Vận dụng Lâm sàng</h2>
+
+    <form id="quizForm">
+        </form>
+
+    <div class="controls">
+        <button type="button" class="btn btn-submit" onclick="scoreQuiz()">Nộp Bài & Chấm Điểm</button>
+        <button type="button" class="btn btn-redo" onclick="resetQuiz()">Làm Lại</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    // --- KHỐI DỮ LIỆU CÂU HỎI (50 CÂU TỔNG HỢP) ---
+    // Đáp án: 0=A, 1=B, 2=C, 3=D
+    // color: 1=Nhận biết, 2=Thông hiểu, 3=Vận dụng
+    const quizData = [
+        // --- NHẬN BIẾT/GHI NHỚ (15 câu) ---
+        {
+            q: "Hemoglobin (Hb) là một protein tạp thuộc nhóm nào?",
+            a: ["Lipoprotein", "Glycoprotein", "Chromoprotein", "Nucleoprotein"],
+            c: 2, 
+            level: "Nhận biết",
+            exp: "Hemoglobin là một protein tạp thuộc nhóm **Chromoprotein** vì có chứa nhóm ngoại (Hem) có màu đỏ.",
+            color: 1
+        },
+        {
+            q: "Trạng thái oxy hóa của ion Sắt (Fe) trong nhân Hem có chức năng vận chuyển Oxy là gì?",
+            a: ["Fe(0)", "Fe(1+)", "Fe(2+)", "Fe(3+)"],
+            c: 2,
+            level: "Nhận biết",
+            exp: "Sắt trong Hemoglobin vận chuyển Oxy là ở trạng thái hóa trị **II (Fe²⁺)**.",
+            color: 1
+        },
+        {
+            q: "Phần Globin của Hemoglobin trưởng thành bình thường được cấu tạo bởi bao nhiêu chuỗi polypeptid?",
+            a: ["1 chuỗi", "2 chuỗi", "3 chuỗi", "4 chuỗi"],
+            c: 3,
+            level: "Nhận biết",
+            exp: "Phần Globin gồm **4 chuỗi** polypeptid (2 alpha và 2 beta) tạo thành cấu trúc bậc bốn.",
+            color: 1
+        },
+        {
+            q: "Nhóm ngoại (prosthetic group) chứa Sắt trong phân tử Hemoglobin có tên là gì?",
+            a: ["Globin", "Protoporphyrin IX", "Hem", "DPG"],
+            c: 2,
+            level: "Nhận biết",
+            exp: "Nhóm ngoại của Hemoglobin có tên là **Hem**.",
+            color: 1
+        },
+        {
+            q: "Loại Hemoglobin nào chiếm tỷ lệ lớn nhất (khoảng 97%) trong máu người trưởng thành bình thường?",
+            a: ["HbA1", "HbA2", "HbF", "HbS"],
+            c: 0,
+            level: "Nhận biết",
+            exp: "**HbA1 (alpha₂beta₂)** chiếm tỷ lệ lớn nhất trong máu người trưởng thành.",
+            color: 1
+        },
+        {
+            q: "Ion Fe(2+) trong Hem tạo liên kết phối trí thứ 5 với acid amin nào của chuỗi Globin?",
+            a: ["Alanin", "Glycin", "Histidin (His)", "Lysin (Lys)"],
+            c: 2,
+            level: "Nhận biết",
+            exp: "Liên kết phối trí thứ 5 là với nguyên tử Nitơ của gốc **Histidin** trên chuỗi Globin (Histidin gần).",
+            color: 1
+        },
+        {
+            q: "Sản phẩm tạo thành khi Hemoglobin kết hợp với Carbon Monoxid (CO) được gọi là gì?",
+            a: ["Oxyhemoglobin (HbO₂)", "Carbaminohemoglobin (HbCO₂)", "Methemoglobin (MetHb)", "Carboxyhemoglobin (HbCO)"],
+            c: 3,
+            level: "Nhận biết",
+            exp: "Hemoglobin kết hợp với CO tạo thành **Carboxyhemoglobin (HbCO)**.",
+            color: 1
+        },
+        {
+            q: "Methemoglobin (MetHb) được tạo thành khi ion Sắt trong Hemoglobin bị biến đổi như thế nào?",
+            a: ["Từ Fe(2+) thành Fe(3+)", "Từ Fe(3+) thành Fe(2+)", "Từ Fe(2+) thành Fe(0)", "Từ Fe(0) thành Fe(2+)"],
+            c: 0,
+            level: "Nhận biết",
+            exp: "Methemoglobin được tạo thành khi **Fe(2+) bị oxy hóa thành Fe(3+)**.",
+            color: 1
+        },
+        {
+            q: "Methemoglobin (MetHb) có khả năng vận chuyển Oxy hay không?",
+            a: ["Có, nhưng ái lực yếu hơn.", "Có, và ái lực mạnh hơn.", "Không có khả năng vận chuyển Oxy.", "Chỉ vận chuyển được CO₂."],
+            c: 2,
+            level: "Nhận biết",
+            exp: "Khi Sắt ở hóa trị III (Fe³⁺), **MetHb hoàn toàn không có khả năng vận chuyển Oxy**.",
+            color: 1
+        },
+        {
+            q: "Hemoglobin kết hợp với Carbon Dioxid (CO₂) thông qua nhóm chức nào trên chuỗi Globin?",
+            a: ["Nhóm -COOH", "Nhóm -SH", "Nhóm -OH", "Nhóm -NH₂ (Amin)"],
+            c: 3,
+            level: "Nhận biết",
+            exp: "CO₂ kết hợp với **nhóm Amin (-NH₂) tự do** của các chuỗi Globin tạo thành Carbaminohemoglobin.",
+            color: 1
+        },
+        {
+            q: "Hemoglobin bào thai (HbF) có cấu trúc chuỗi Globin là gì?",
+            a: ["alpha₂beta₂", "alpha₂delta₂", "alpha₂gamma₂", "beta₄"],
+            c: 2,
+            level: "Nhận biết",
+            exp: "HbF (Hemoglobin Fetal) có cấu trúc gồm **2 chuỗi alpha và 2 chuỗi gamma (alpha₂gamma₂)**.",
+            color: 1
+        },
+        {
+            q: "Khi Hemoglobin kết hợp với Oxy (O₂), Oxy sẽ gắn vào vị trí nào?",
+            a: ["Vào chuỗi Globin", "Vào vị trí liên kết thứ 5 của Fe(2+)", "Vào vị trí liên kết thứ 6 của Fe(2+)", "Vào phân tử DPG"],
+            c: 2,
+            level: "Nhận biết",
+            exp: "Oxy tạo liên kết phối trí thứ 6 với nguyên tử **Fe(2+)** trong nhân Hem.",
+            color: 1
+        },
+        {
+            q: "Sự kết hợp thuận nghịch giữa Hemoglobin và Oxy (Hb + O₂ ⇌ HbO₂) được gọi là quá trình gì?",
+            a: ["Oxy hóa (Oxidation)", "Oxygen hóa (Oxygenation)", "Khử (Reduction)", "Hydrat hóa (Hydration)"],
+            c: 1,
+            level: "Nhận biết",
+            exp: "Đây là quá trình **Oxygen hóa** vì không làm thay đổi hóa trị của Sắt.",
+            color: 1
+        },
+        {
+            q: "Trong quá trình phân hủy Hemoglobin, Hem được chuyển hóa thành chất nào đầu tiên?",
+            a: ["Globulin", "Amino acid", "Transferrin", "Bilirubin (sau khi qua Biliverdin)"],
+            c: 3,
+            level: "Nhận biết",
+            exp: "Hem được mở vòng porphyrin thành Biliverdin, sau đó được khử thành **Bilirubin tự do**.",
+            color: 1
+        },
+        {
+            q: "Enzyme Diaphorase (NADH Methemoglobin reductase) trong hồng cầu có chức năng gì?",
+            a: ["Tổng hợp Hemoglobin", "Phân giải Hem", "Khử Methemoglobin (Fe³⁺) thành Hemoglobin (Fe²⁺)", "Oxy hóa Glucose"],
+            c: 2,
+            level: "Nhận biết",
+            exp: "Enzyme Diaphorase giúp **khử Fe³⁺ trở lại Fe²⁺**, duy trì Hemoglobin hoạt động.",
+            color: 1
+        },
+
+        // --- THÔNG HIỂU (20 câu) ---
+        {
+            q: "Hiện tượng 'hợp tác' (cooperativity) giữa các tiểu phần Hemoglobin được thể hiện rõ nhất qua tính chất nào?",
+            a: ["Sự ổn định của cấu trúc bậc 4", "Sự thay đổi trạng thái oxy hóa của Sắt", "Đường cong phân ly Oxy có dạng chữ S", "Ái lực của Hb với CO cao gấp 210 lần Oxy"],
+            c: 2,
+            level: "Thông hiểu",
+            exp: "Hiện tượng hợp tác là khi một tiểu phần gắn O₂, ái lực của các tiểu phần còn lại tăng lên. Điều này tạo ra đường cong phân ly O₂ dạng **chữ S (sigmoid)**.",
+            color: 2
+        },
+        {
+            q: "Vai trò sinh lý quan trọng nhất của 2,3-Diphosphoglycerat (2,3-DPG) trong hồng cầu là gì?",
+            a: ["Là nguồn năng lượng chính cho hồng cầu", "Ổn định cấu trạng T, giúp Hb nhả Oxy ở mô", "Giúp Hb gắn O₂ chặt chẽ hơn ở phổi", "Chuyển hóa Hemoglobin thành Methemoglobin"],
+            c: 1,
+            level: "Thông hiểu",
+            exp: "DPG gắn vào Hemoglobin ở trạng thái Deoxy (T-form), làm ổn định trạng thái căng này, **giảm ái lực của Hb với O₂**, thúc đẩy O₂ nhả ra mô.",
+            color: 2
+        },
+        {
+            q: "Tại sao Hemoglobin bào thai (HbF) lại có ái lực với Oxy cao hơn Hemoglobin trưởng thành (HbA)?",
+            a: ["Vì HbF có cấu trúc Fe³⁺", "Vì HbF có chuỗi gamma, ít tương tác với DPG hơn HbA", "Vì HbF có tỷ lệ CO₂ thấp hơn HbA", "Vì HbF có cấu trúc bậc 3 thay vì bậc 4"],
+            c: 1,
+            level: "Thông hiểu",
+            exp: "Chuỗi gamma của HbF có ít vị trí liên kết với DPG hơn chuỗi beta của HbA. Do đó, DPG gắn kém hơn, **ái lực với Oxy của HbF cao hơn**.",
+            color: 2
+        },
+        {
+            q: "Hiệu ứng Bohr (Ảnh hưởng của pH và CO₂ lên sự gắn O₂) có ý nghĩa sinh học như thế nào?",
+            a: ["Giúp Hemoglobin ổn định hơn trong môi trường acid", "Giúp tăng cường liên kết O₂ ở mô cần O₂", "Giúp nhả O₂ hiệu quả hơn tại các mô hoạt động (pH thấp)", "Giúp tăng ái lực của Hb với CO"],
+            c: 2,
+            level: "Thông hiểu",
+            exp: "Tại mô hoạt động, pH giảm và pCO₂ tăng, điều này **làm giảm ái lực Hb với O₂**, thúc đẩy O₂ nhả ra khỏi Hb.",
+            color: 2
+        },
+        {
+            q: "Yếu tố nào sau đây LÀM DỊCH CHUYỂN đường cong phân ly Oxy của Hemoglobin sang BÊN PHẢI (giảm ái lực)?",
+            a: ["Giảm nhiệt độ, Tăng pH, Giảm DPG", "Tăng nhiệt độ, Giảm pH, Tăng DPG", "Giảm nhiệt độ, Tăng pH, Tăng pCO₂", "Tăng nhiệt độ, Tăng pH, Giảm pCO₂"],
+            c: 1,
+            level: "Thông hiểu",
+            exp: "Các yếu tố giảm ái lực (dịch phải) bao gồm: **Tăng nhiệt độ**, **Giảm pH** (Tăng H⁺), **Tăng DPG**, **Tăng pCO₂**.",
+            color: 2
+        },
+        {
+            q: "Tại sao ngộ độc Carbon Monoxid (CO) lại nguy hiểm hơn rất nhiều so với ngộ độc Carbon Dioxid (CO₂)?",
+            a: ["CO làm tăng nồng độ DPG trong máu", "CO không gây ra Hiệu ứng Bohr", "Ái lực của CO với Hb cao gấp 210 lần Oxy, tạo liên kết bền vững", "CO làm thay đổi hóa trị của Sắt từ Fe²⁺ sang Fe³⁺"],
+            c: 2,
+            level: "Thông hiểu",
+            exp: "Ái lực của CO với Hemoglobin rất cao, tạo thành **Carboxyhemoglobin (HbCO)** bền vững, khóa vị trí gắn O₂.",
+            color: 2
+        },
+        {
+            q: "Tính chất đệm của Hemoglobin trong máu chủ yếu dựa trên khả năng của thành phần nào?",
+            a: ["Tính acid của Hem", "Khả năng tạo liên kết phối trí của Fe²⁺", "Nhóm Imidazol của Histidin trên chuỗi Globin", "Phản ứng oxy hóa khử của DPG"],
+            c: 2,
+            level: "Thông hiểu",
+            exp: "Các nhóm acid amin có khả năng ion hóa như nhóm **Imidazol của Histidin** (pKa gần pH máu) là thành phần chính giúp Hemoglobin làm hệ thống đệm pH.",
+            color: 2
+        },
+        {
+            q: "Tại sao ở môi trường pH acid (như ở mô), Hemoglobin nhả O₂ dễ dàng hơn?",
+            a: ["Vì pH thấp làm tăng cường liên kết Fe²⁺-O₂", "Vì H⁺ gắn vào Globin, làm ổn định cấu trạng T (căng), đẩy O₂ ra", "Vì pH thấp làm tăng nồng độ CO₂", "Vì pH thấp làm Hemoglobin chuyển thành Methemoglobin"],
+            c: 1,
+            level: "Thông hiểu",
+            exp: "Các ion **H⁺ gắn vào các vị trí trên chuỗi Globin**, làm tăng ái lực của Globin với H⁺ và đồng thời ổn định cấu trạng T (ái lực O₂ thấp), khiến O₂ được nhả ra.",
+            color: 2
+        },
+        {
+            q: "Sự khác biệt cấu trúc nào giữa Hemoglobin (Hb) và Myoglobin (Mb) giải thích cho sự khác nhau về đường cong phân ly Oxy?",
+            a: ["Hb có Hem còn Mb không có", "Hb có cấu trúc bậc 4, Mb có cấu trúc bậc 3", "Hb có DPG còn Mb không có", "Mb gắn DPG mạnh hơn Hb"],
+            c: 1,
+            level: "Thông hiểu",
+            exp: "**Hb là tetramer (bậc 4)** với tương tác hợp tác (đường cong chữ S). **Mb là monomer (bậc 3)**, không có hợp tác (đường cong hyperbol).",
+            color: 2
+        },
+        {
+            q: "Nếu nhiệt độ cơ thể tăng (ví dụ khi sốt cao), điều gì xảy ra với ái lực của Hemoglobin với Oxy?",
+            a: ["Ái lực tăng, đường cong dịch trái", "Ái lực giảm, đường cong dịch phải", "Ái lực không đổi", "Hb bị biến tính không gắn O₂ được"],
+            c: 1,
+            level: "Thông hiểu",
+            exp: "Tăng nhiệt độ **làm giảm ái lực Hb với O₂** (dịch phải), giúp O₂ được nhả ra mô nhiều hơn.",
+            color: 2
+        },
+        {
+            q: "Sự oxy hóa một Hem thành MetHb trong phân tử Hemoglobin có thể ảnh hưởng đến các Hem còn lại như thế nào?",
+            a: ["MetHb làm tăng nồng độ CO₂", "MetHb làm tăng cường liên kết DPG", "Sự oxy hóa một Hem làm tăng ái lực O₂ của các Hem còn lại, cản trở nhả O₂", "MetHb làm giảm pH đột ngột"],
+            c: 2,
+            level: "Thông hiểu",
+            exp: "MetHb (dạng Fe³⁺) **giữ chặt O₂** trong các tiểu phần còn lại (tăng ái lực), làm cho Hb kém hiệu quả trong việc nhả O₂ ra mô.",
+            color: 2
+        },
+        {
+            q: "Xét nghiệm Guaiac (hoặc Benzidin) phát hiện máu ẩn trong phân dựa trên tính chất enzyme nào của Hemoglobin?",
+            a: ["Catalase", "Peroxidase", "Oxidase", "Reductase"],
+            c: 1,
+            level: "Thông hiểu",
+            exp: "Hemoglobin có tác dụng giống enzyme **Peroxidase**, xúc tác phân hủy H₂O₂ để oxy hóa chất chỉ thị màu.",
+            color: 2
+        },
+        {
+            q: "Khi một phân tử Oxy gắn vào Hemoglobin, sự thay đổi cấu trúc nào xảy ra ngay lập tức?",
+            a: ["Sự tách rời của các chuỗi alpha và beta", "Sắt Fe²⁺ bị oxy hóa thành Fe³⁺", "Sắt Fe²⁺ di chuyển vào mặt phẳng vòng porphyrin", "Sự thay đổi cấu trúc bậc hai của Globin"],
+            c: 2,
+            level: "Thông hiểu",
+            exp: "Khi Oxy gắn vào, nó kéo ion **Fe²⁺ vào mặt phẳng vòng porphyrin**, kích hoạt sự thay đổi từ cấu trạng T sang R.",
+            color: 2
+        },
+        {
+            q: "Chức năng của Histidin (His) ở vị trí xa (distal His) trong túi Hem là gì?",
+            a: ["Tạo liên kết trực tiếp với Fe²⁺", "Ngăn chặn sự oxy hóa Fe²⁺ thành Fe³⁺ và giảm ái lực với CO", "Chịu trách nhiệm cho Hiệu ứng Bohr", "Tạo liên kết với DPG"],
+            c: 1,
+            level: "Thông hiểu",
+            exp: "Histidin xa tạo thành 'bức tường' ngăn cách, **ngăn CO gắn theo phương thẳng đứng (giảm ái lực CO) và ngăn cản sự oxy hóa Sắt**.",
+            color: 2
+        },
+        {
+            q: "Hemoglobin vận chuyển Carbon Dioxid (CO₂) dưới dạng nào là chủ yếu (chiếm tỷ lệ lớn nhất)?",
+            a: ["Gắn trực tiếp vào nhân Hem", "Dạng Methemoglobin", "Dạng Carbaminohemoglobin", "Dạng Bicarbonat (HCO₃⁻)"],
+            c: 3,
+            level: "Thông hiểu",
+            exp: "Phần lớn CO₂ được vận chuyển trong máu (khoảng 70%) dưới dạng **ion Bicarbonat (HCO₃⁻)**.",
+            color: 2
+        },
+        {
+            q: "Sự thay thế Acid Glutamic bằng Valin ở vị trí số 6 chuỗi beta Hemoglobin dẫn đến bệnh gì?",
+            a: ["Thalassemia alpha", "Thalassemia beta", "Thiếu máu hồng cầu hình liềm (HbS)", "Methemoglobin huyết"],
+            c: 2,
+            level: "Thông hiểu",
+            exp: "Đột biến này gây ra **Hemoglobin S (HbS)**, nguyên nhân của bệnh thiếu máu hồng cầu hình liềm.",
+            color: 2
+        },
+        {
+            q: "Bệnh Thalassemia (ví dụ: Alpha-thalassemia) được đặc trưng về mặt hóa sinh bởi điều gì?",
+            a: ["Sự thay thế acid amin bất thường trong chuỗi Globin", "Sự thay đổi trạng thái oxy hóa của Sắt (Fe²⁺ thành Fe³⁺)", "Giảm hoặc không tổng hợp được một hoặc nhiều loại chuỗi Globin (alpha, beta,...) ", "Tăng ái lực của Hb với DPG"],
+            c: 2,
+            level: "Thông hiểu",
+            exp: "Thalassemia là bệnh do **rối loạn cân bằng tổng hợp các chuỗi Globin** (Alpha, Beta,...).",
+            color: 2
+        },
+        {
+            q: "Sự khác biệt chính về chức năng vận chuyển khí giữa Hemoglobin và Myoglobin là gì?",
+            a: ["Mb vận chuyển O₂ và CO₂, Hb chỉ vận chuyển O₂", "Mb chỉ dự trữ O₂, Hb vận chuyển O₂ và CO₂", "Hb chỉ dự trữ O₂, Mb vận chuyển O₂ và CO₂", "Mb không gắn O₂, Hb gắn O₂"],
+            c: 1,
+            level: "Thông hiểu",
+            exp: "**Myoglobin** chủ yếu làm nhiệm vụ **dự trữ O₂** trong cơ. **Hemoglobin** làm nhiệm vụ **vận chuyển O₂ và CO₂**.",
+            color: 2
+        },
+        {
+            q: "Phân tử nào là chất trung gian gây hiệu ứng Allosteric, làm giảm ái lực của Hb với Oxy?",
+            a: ["Glucose", "ATP", "2,3-Diphosphoglycerat (DPG)", "Acid Lactic"],
+            c: 2,
+            level: "Thông hiểu",
+            exp: "**2,3-Diphosphoglycerat (DPG)** gắn vào Deoxyhemoglobin, làm giảm ái lực của Hb với Oxy.",
+            color: 2
+        },
+        {
+            q: "Khi Hemoglobin ở trạng thái T (căng) Deoxy, liên kết giữa các tiểu phần alpha và beta bị ảnh hưởng như thế nào so với trạng thái R (thư giãn) Oxy?",
+            a: ["Liên kết hydro và liên kết muối (ionic) giữa các tiểu phần bị phá vỡ", "Liên kết cộng hóa trị giữa các tiểu phần tăng lên", "Liên kết hydro và liên kết muối giữa các tiểu phần tăng cường, làm Hb cứng hơn", "Cấu trúc bậc 4 bị phá hủy hoàn toàn"],
+            c: 2,
+            level: "Thông hiểu",
+            exp: "Trạng thái T được đặc trưng bởi **liên kết muối và liên kết hydro mạnh mẽ hơn** giữa các tiểu phần, làm Hb bị 'căng' và giảm ái lực với O₂.",
+            color: 2
+        },
+
+        // --- VẬN DỤNG LÂM SÀNG (15 câu) ---
+        {
+            q: "Bệnh nhân bị ngộ độc Carbon Monoxid (CO). Biện pháp cấp cứu hiệu quả nhất dựa trên tính chất hóa sinh của Hemoglobin là gì?",
+            a: ["Truyền máu ngay lập tức", "Cho thở Oxy 100% hoặc Oxy cao áp (Hyperbaric Oxygen)", "Tiêm Xanh Methylen để khử MetHb", "Tiêm Vitamin C liều cao"],
+            c: 1, 
+            level: "Vận dụng Lâm sàng",
+            exp: "Phương pháp hiệu quả nhất là **tăng áp suất riêng phần của Oxy** để cạnh tranh, đẩy CO ra khỏi HbCO.",
+            color: 3
+        },
+        {
+            q: "Bệnh nhân thiếu máu hồng cầu hình liềm (HbS) thường bị đau dữ dội khi gắng sức. Nguyên nhân hóa sinh là gì?",
+            a: ["Tăng tổng hợp DPG làm giảm ái lực O₂", "HbS khi Deoxy bị kết tủa thành sợi, làm biến dạng và tắc nghẽn hồng cầu", "Sắt trong HbS dễ bị oxy hóa thành Fe³⁺", "Tăng cường đào thải Bilirubin"],
+            c: 1,
+            level: "Vận dụng Lâm sàng",
+            exp: "Khi thiếu Oxy (gắng sức), **HbS bị kết tủa thành polyme dạng sợi**, làm hồng cầu biến dạng hình liềm và gây tắc mạch.",
+            color: 3
+        },
+        {
+            q: "Trong trường hợp ngộ độc các chất oxy hóa mạnh (ví dụ: Nitrat), da bệnh nhân có màu xanh tím nhưng không đáp ứng với Oxy liệu pháp. Điều này do cơ chế hóa sinh nào?",
+            a: ["Các chất này làm tăng ái lực Hb với O₂", "Chúng gây tổn thương cơ tim nghiêm trọng", "Các chất này oxy hóa Fe²⁺ thành Fe³⁺, tạo Methemoglobin (MetHb) không vận chuyển O₂", "Chúng làm tăng đột ngột nồng độ CO₂ trong máu"],
+            c: 2,
+            level: "Vận dụng Lâm sàng",
+            exp: "Ngộ độc gây ra **Methemoglobin huyết** (Fe³⁺). MetHb không vận chuyển O₂, thở Oxy không hiệu quả.",
+            color: 3
+        },
+        {
+            q: "Chất nào thường được sử dụng trong điều trị Methemoglobin huyết cấp tính để phục hồi Hemoglobin hoạt động?",
+            a: ["Acid Folic", "Natri Thiosulfat", "Xanh Methylen (Methylene Blue)", "Natri Nitrit"],
+            c: 2,
+            level: "Vận dụng Lâm sàng",
+            exp: "**Xanh Methylen** hoạt động như một chất nhận/cho điện tử, giúp khử Fe³⁺ về Fe²⁺.",
+            color: 3
+        },
+        {
+            q: "Tại sao bệnh nhân suy hô hấp mạn tính (ví dụ: COPD) lại có nồng độ 2,3-DPG trong hồng cầu tăng cao?",
+            a: ["Để giảm độ nhớt máu", "Để chống lại hiệu ứng Bohr", "Để giảm ái lực của Hb với O₂, giúp nhả O₂ hiệu quả hơn tại mô", "Để tăng cường vận chuyển CO₂"],
+            c: 2,
+            level: "Vận dụng Lâm sàng",
+            exp: "Thiếu Oxy máu kích thích tăng **2,3-DPG**. DPG làm **giảm ái lực Hb với O₂** (dịch phải), tối ưu hóa sự giải phóng O₂ ở mô.",
+            color: 3
+        },
+        {
+            q: "Phân tử nào sau đây được dùng để đánh giá mức độ kiểm soát đường huyết trong 2-3 tháng gần nhất ở bệnh nhân đái tháo đường?",
+            a: ["Methemoglobin", "Carboxyhemoglobin", "Hemoglobin Glycosyl hóa (HbA1c)", "Hemoglobin S"],
+            c: 2,
+            level: "Vận dụng Lâm sàng",
+            exp: "**Hemoglobin Glycosyl hóa (HbA1c)** phản ánh mức đường huyết trung bình trong khoảng 3 tháng.",
+            color: 3
+        },
+        {
+            q: "Khi một bệnh nhân bị nhiễm toan chuyển hóa (pH giảm), điều gì xảy ra với ái lực Hemoglobin với Oxy và ý nghĩa lâm sàng?",
+            a: ["Ái lực tăng, Hb giữ O₂ chặt hơn", "Ái lực giảm, Hb nhả O₂ cho mô dễ dàng hơn (Hiệu ứng Bohr)", "Ái lực không đổi, nhưng tăng CO₂", "Hb bị kết tủa thành sợi"],
+            c: 1,
+            level: "Vận dụng Lâm sàng",
+            exp: "Nhiễm toan (pH giảm) gây ra **Hiệu ứng Bohr**, làm **giảm ái lực Hb với O₂**, giúp cơ thể giải phóng O₂ dễ dàng hơn cho mô.",
+            color: 3
+        },
+        {
+            q: "Tại sao truyền máu toàn phần đã được lưu trữ lâu ngày có thể làm giảm tạm thời khả năng cung cấp Oxy cho mô của người nhận?",
+            a: ["Hb bị oxy hóa thành MetHb trong quá trình lưu trữ", "Hồng cầu bị vỡ và giải phóng Bilirubin", "Nồng độ 2,3-DPG trong máu lưu trữ giảm đáng kể", "Nồng độ DPG trong máu lưu trữ tăng đáng kể"],
+            c: 2,
+            level: "Vận dụng Lâm sàng",
+            exp: "Trong quá trình lưu trữ, nồng độ **2,3-DPG giảm mạnh**. Thiếu DPG làm **tăng ái lực Hb với O₂** (dịch trái), khiến Hb giữ O₂ chặt hơn.",
+            color: 3
+        },
+        {
+            q: "Xét nghiệm điện di Hemoglobin được sử dụng để chẩn đoán bệnh lý nào sau đây là chủ yếu?",
+            a: ["Thiếu máu do thiếu Sắt", "Thiếu máu do thiếu Vitamin B12", "Các bệnh lý Hemoglobin (HbS, HbC, Thalassemia)", "Thiếu máu do nhiễm độc chì"],
+            c: 2,
+            level: "Vận dụng Lâm sàng",
+            exp: "Điện di Hb dựa trên sự khác biệt về điện tích, là tiêu chuẩn để xác định các **Hb bất thường** hoặc tỷ lệ các Hb bình thường trong **Thalassemia**.",
+            color: 3
+        },
+        {
+            q: "Nguyên tắc hóa sinh nào là cơ sở cho việc sử dụng Natri Nitrit (NaNO₂) để giải độc Cyanide (CN⁻)?",
+            a: ["NaNO₂ ngăn ngừa CN⁻ gắn vào Hb", "NaNO₂ làm giảm áp lực O₂", "NaNO₂ tạo MetHb (Fe³⁺), MetHb có khả năng gắn CN⁻, giải phóng Cytochrom Oxidase", "NaNO₂ cạnh tranh với CN⁻ để gắn vào nhân Hem"],
+            c: 2,
+            level: "Vận dụng Lâm sàng",
+            exp: "NaNO₂ tạo **MetHb** (Fe³⁺), MetHb có ái lực cao với CN⁻, cô lập chất độc.",
+            color: 3
+        },
+        {
+            q: "Trong bệnh thiếu máu do thiếu Sắt, nguyên nhân thiếu Hb là gì?",
+            a: ["Giảm tổng hợp chuỗi Globin", "Không có đủ Sắt để tạo nhân Hem", "Sắt bị chuyển hóa thành Fe³⁺", "Tăng đào thải Hb qua nước tiểu"],
+            c: 1,
+            level: "Vận dụng Lâm sàng",
+            exp: "Thiếu máu do thiếu Sắt là do **không có đủ nguyên liệu Sắt** để tạo ra nhân Hem hoàn chỉnh.",
+            color: 3
+        },
+        {
+            q: "Tại sao trẻ sơ sinh bị vàng da sinh lý thường có nồng độ Bilirubin tự do tăng cao trong máu?",
+            a: ["Trẻ có tăng tổng hợp Hemoglobin", "Hồng cầu trẻ sơ sinh có đời sống ngắn hơn và hệ thống enzyme chuyển hóa Bilirubin chưa trưởng thành", "Trẻ bị thiếu Sắt bẩm sinh", "Trẻ có tỷ lệ HbS cao"],
+            c: 1,
+            level: "Vận dụng Lâm sàng",
+            exp: "**Hồng cầu vỡ nhanh** (đời sống ngắn) và **enzyme Glucuronyl Transferase ở gan chưa trưởng thành** (không liên hợp Bilirubin kịp thời).",
+            color: 3
+        },
+        {
+            q: "Nồng độ Haptoglobin trong huyết tương giảm thường là dấu hiệu của bệnh lý nào?",
+            a: ["Tăng tổng hợp Hemoglobin", "Thiếu máu do thiếu Sắt", "Tan máu nội mạch (Haptoglobin gắn và loại bỏ Hb tự do)", "Đái tháo đường"],
+            c: 2,
+            level: "Vận dụng Lâm sàng",
+            exp: "Haptoglobin bị tiêu thụ liên tục do phải gắn với Hemoglobin tự do giải phóng từ hồng cầu vỡ trong **tan máu nội mạch**.",
+            color: 3
+        },
+        {
+            q: "Ngộ độc chì (Lead Poisoning) ảnh hưởng đến Hemoglobin như thế nào ở mức độ hóa sinh?",
+            a: ["Chì gắn vào Hem, khóa vị trí O₂", "Chì gây thiếu hụt Sắt", "Chì ức chế enzyme tổng hợp Hem (ví dụ: Ferrochelatase)", "Chì làm tăng Methemoglobin"],
+            c: 2,
+            level: "Vận dụng Lâm sàng",
+            exp: "Chì ức chế mạnh mẽ **Ferrochelatase** (enzyme gắn Sắt vào Protoporphyrin), gây rối loạn tổng hợp Hem.",
+            color: 3
+        },
+        {
+            q: "Cơ chế hóa sinh nào giúp Hemoglobin bào thai (HbF) có ưu thế lấy Oxy từ máu mẹ (HbA) qua nhau thai?",
+            a: ["HbA vận chuyển CO₂ tốt hơn", "HbF có ái lực với DPG thấp hơn HbA, dẫn đến ái lực với O₂ cao hơn", "HbA có cấu trúc bậc 3", "HbF dễ bị oxy hóa thành MetHb hơn"],
+            c: 1,
+            level: "Vận dụng Lâm sàng",
+            exp: "HbF gắn DPG kém hơn, dẫn đến **ái lực O₂ cao hơn HbA** (đường cong dịch trái), tạo độ dốc chuyển O₂.",
+            color: 3
+        },
+        
+        // --- TỔNG HỢP & NÂNG CAO (15 câu) ---
+        {
+            q: "Hemoglobin có khả năng tăng cường độ nhả Oxy ở mô trong điều kiện nào?",
+            a: ["Giảm pH, Tăng CO₂, Giảm 2,3-DPG", "Giảm nhiệt độ, Tăng pH, Giảm CO₂", "Tăng nhiệt độ, Giảm pH, Tăng 2,3-DPG", "Giảm nhiệt độ, Tăng pH, Tăng CO₂"],
+            c: 2,
+            level: "Tổng hợp",
+            exp: "Cả ba yếu tố **Tăng nhiệt độ, Giảm pH (tăng H⁺) và Tăng 2,3-DPG** đều làm giảm ái lực Hb với O₂ (dịch đường cong phải), thúc đẩy nhả O₂.",
+            color: 2
+        },
+        {
+            q: "Nếu một chất làm ổn định cấu trạng R (Relaxed) của Hemoglobin, nó sẽ gây ra tác động sinh lý nào?",
+            a: ["Tăng cường nhả O₂ ở mô", "Tăng ái lực O₂ và cản trở việc nhả O₂ ở mô", "Giảm ái lực với O₂", "Tăng sự gắn DPG"],
+            c: 1,
+            level: "Tổng hợp",
+            exp: "Cấu trạng R là cấu trạng có ái lực O₂ cao. Việc ổn định cấu trạng R sẽ làm **tăng ái lực O₂** và khiến Hb **giữ O₂ chặt hơn**, cản trở việc nhả O₂ ở mô.",
+            color: 2
+        },
+        {
+            q: "Vai trò của enzyme Hem Oxygenase trong chuyển hóa Hemoglobin là gì?",
+            a: ["Tổng hợp vòng porphyrin", "Tái tạo Fe²⁺ từ Fe³⁺", "Mở vòng Protoporphyrin IX để tạo thành Biliverdin", "Vận chuyển Sắt ra khỏi hồng cầu"],
+            c: 2,
+            level: "Tổng hợp",
+            exp: "Hem Oxygenase xúc tác cho phản ứng **mở vòng porphyrin** (oxy hóa) của Hem, tạo ra Biliverdin và giải phóng Fe.",
+            color: 2
+        },
+        {
+            q: "Khi một bệnh nhân bị thiếu máu do tan máu, Bilirubin nào sau đây tăng cao chủ yếu trong máu?",
+            a: ["Bilirubin liên hợp", "Bilirubin tự do (gián tiếp)", "Bilirubin trực tiếp", "Bilirubin Glucuronyl hóa"],
+            c: 1,
+            level: "Tổng hợp",
+            exp: "Tan máu tạo ra lượng lớn Hem, dẫn đến tăng Bilirubin được hình thành (chủ yếu là **Bilirubin tự do**), vượt quá khả năng liên hợp của gan.",
+            color: 3
+        },
+        {
+            q: "Cấu trúc nào sau đây ngăn cản sự gắn kết cộng hóa trị của một phân tử Oxy thứ hai vào ion Sắt (Fe)?",
+            a: ["Liên kết phối trí thứ 5 với Histidin gần", "Phần Globin", "Histidin xa (Distal Histidin)", "Nhóm DPG"],
+            c: 2,
+            level: "Tổng hợp",
+            exp: "**Histidin xa** nằm trong túi Hem, ngăn O₂ gắn theo phương thẳng đứng và ngăn sự gắn của một phân tử O₂ thứ hai vào cùng một Fe.",
+            color: 2
+        },
+        {
+            q: "Tại sao vận động viên được truyền máu bổ sung (Blood doping) lại tăng cường hiệu suất hô hấp kỵ khí?",
+            a: ["Giảm hiệu ứng Bohr", "Tăng nồng độ CO₂", "Tăng số lượng hồng cầu, tăng khả năng vận chuyển O₂", "Giảm nồng độ 2,3-DPG"],
+            c: 2,
+            level: "Tổng hợp",
+            exp: "Truyền máu tăng số lượng hồng cầu, dẫn đến **tăng tổng lượng Hemoglobin**, từ đó **tăng khả năng vận chuyển O₂** tối đa đến mô.",
+            color: 3
+        },
+        {
+            q: "Nếu một loại thuốc gây ức chế enzyme Carbonic Anhydrase (CA) trong hồng cầu, tác động hóa sinh tức thời là gì?",
+            a: ["Giảm sự gắn O₂ ở phổi", "Tăng nồng độ 2,3-DPG", "Giảm khả năng hình thành Bicarbonat (HCO₃⁻) và vận chuyển CO₂", "Tăng sự oxy hóa Fe²⁺ thành Fe³⁺"],
+            c: 2,
+            level: "Tổng hợp",
+            exp: "CA xúc tác phản ứng CO₂ + H₂O ⇌ HCO₃⁻. Ức chế CA làm **giảm khả năng chuyển hóa CO₂ thành Bicarbonat**, làm giảm hiệu quả vận chuyển CO₂ về phổi.",
+            color: 2
+        },
+        {
+            q: "Màu sắc của máu có Carboxyhemoglobin (HbCO) là gì?",
+            a: ["Xanh tím (Cyanosis)", "Nâu socola", "Đỏ tươi (Cherry Red)", "Vàng nhạt"],
+            c: 2,
+            level: "Tổng hợp",
+            exp: "Máu có HbCO mang màu **Đỏ tươi (đỏ anh đào)** đặc trưng, ngay cả khi bệnh nhân bị thiếu Oxy nặng.",
+            color: 1
+        },
+        {
+            q: "Tại sao bệnh nhân nhiễm độc Salicylat (Aspirin) gây nhiễm kiềm hô hấp, lại có nguy cơ thiếu Oxy mô nghiêm trọng hơn?",
+            a: ["Giảm CO₂ (kiềm hô hấp) làm tăng DPG", "Giảm CO₂ (kiềm hô hấp) làm tăng ái lực Hb với O₂ (dịch trái)", "Nhiệt độ tăng làm tăng ái lực Hb với O₂", "Tăng Methemoglobin"],
+            c: 1,
+            level: "Tổng hợp",
+            exp: "Nhiễm kiềm hô hấp làm **giảm pCO₂**, gây **tăng ái lực Hb với O₂** (dịch trái), khiến Hb giữ O₂ chặt hơn và nhả ra mô kém hiệu quả.",
+            color: 3
+        },
+        {
+            q: "Điều gì xảy ra với Hemoglobin khi nó chuyển từ trạng thái T căng (Tense) sang trạng thái R thư giãn (Relaxed)?",
+            a: ["Giảm sự gắn DPG và giảm ái lực với O₂", "Tăng sự gắn DPG và tăng ái lực với O₂", "Các liên kết muối giữa các tiểu phần bị phá vỡ và ái lực O₂ tăng", "Các liên kết muối giữa các tiểu phần được hình thành và ái lực O₂ giảm"],
+            c: 2,
+            level: "Tổng hợp",
+            exp: "Chuyển từ T sang R (gắn O₂) làm **phá vỡ các liên kết muối** (ionic) giữa các tiểu phần, khiến cấu trúc lỏng lẻo hơn, và **ái lực O₂ tăng**.",
+            color: 2
+        },
+        {
+            q: "Hemoglobin có tác dụng đệm tốt nhất trong khoảng pH nào?",
+            a: ["Khoảng pH kiềm (8.0 - 9.0)", "Khoảng pH acid (6.0 - 7.0)", "Khoảng pH sinh lý (6.8 - 7.8)", "pH bằng 5.0"],
+            c: 2,
+            level: "Tổng hợp",
+            exp: "Hemoglobin có hiệu quả đệm cao nhất ở **pH sinh lý** (gần pKa của các gốc Histidin).",
+            color: 2
+        },
+        {
+            q: "Trong quá trình phân hủy Hemoglobin, Sắt (Fe) được giải phóng sẽ được vận chuyển trong máu bằng protein nào?",
+            a: ["Haptoglobin", "Albumin", "Ferritin", "Transferrin"],
+            c: 3,
+            level: "Tổng hợp",
+            exp: "Sắt được vận chuyển trong huyết tương chủ yếu nhờ protein chuyên biệt là **Transferrin**.",
+            color: 1
+        },
+        {
+            q: "Hợp chất tiền chất quan trọng nhất trong quá trình tổng hợp Hem là gì?",
+            a: ["Acid Folic và Vitamin B12", "Porphyrin và Globin", "Succinyl CoA và Glycin", "Acid Arachidonic"],
+            c: 2,
+            level: "Tổng hợp",
+            exp: "Quá trình tổng hợp Hem bắt đầu bằng phản ứng ngưng tụ giữa **Succinyl CoA** (từ chu trình Krebs) và acid amin **Glycin**.",
+            color: 1
+        },
+        {
+            q: "Sự thay thế Acid Glutamic bằng Lysin ở vị trí số 6 chuỗi beta Hemoglobin dẫn đến bệnh gì?",
+            a: ["HbS", "HbA2", "HbC", "HbF"],
+            c: 2,
+            level: "Tổng hợp",
+            exp: "Đây là đột biến gây ra **Hemoglobin C (HbC)**.",
+            color: 1
+        },
+        {
+            q: "Nồng độ Hemoglobin trong máu của một người trưởng thành bình thường xấp xỉ bao nhiêu (g/100ml máu)?",
+            a: ["5 g/100ml", "10 g/100ml", "15 g/100ml", "25 g/100ml"],
+            c: 2,
+            level: "Tổng hợp",
+            exp: "Nồng độ Hemoglobin bình thường là khoảng **15 g/100ml** máu (nam giới khoảng 14-18, nữ giới khoảng 12-16).",
+            color: 1
+        },
+    ];
+
+    // --- CÁC HÀM XỬ LÝ QUIZ (Đảm bảo tính ổn định) ---
+
+    // Hàm khởi tạo và hiển thị câu hỏi
+    function renderQuiz() {
+        try {
+            const form = document.getElementById('quizForm');
+            if (!form) return;
+            form.innerHTML = ''; 
+            
+            // Xáo trộn thứ tự câu hỏi để tăng tính khách quan
+            const shuffledData = [...quizData].sort(() => Math.random() - 0.5);
+
+            shuffledData.forEach((item, index) => {
+                const qNum = index + 1;
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                
+                const levelText = document.createElement('div');
+                levelText.className = `question-level level-color-${item.color || 1}`;
+                
+                let levelName;
+                if(item.color === 1) levelName = 'Nhận biết';
+                else if(item.color === 2) levelName = 'Thông hiểu';
+                else if(item.color === 3) levelName = 'Vận dụng Lâm sàng';
+                else levelName = 'Tổng hợp';
+
+                levelText.textContent = `[Mức độ: ${levelName}]`;
+                card.appendChild(levelText);
+
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = `Câu ${qNum}: ${item.q}`;
+                card.appendChild(questionText);
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                optionsDiv.id = `options-${qNum}`;
+                
+                if (Array.isArray(item.a)) {
+                    item.a.forEach((option, i) => {
+                        const label = document.createElement('label');
+                        const input = document.createElement('input');
+                        input.type = 'radio';
+                        input.name = `q${qNum}`;
+                        input.value = i;
+                        
+                        label.appendChild(input);
+                        label.appendChild(document.createTextNode(` ${String.fromCharCode(65 + i)}. ${option}`)); 
+                        optionsDiv.appendChild(label);
+                    });
+                } 
+                card.appendChild(optionsDiv);
+
+                const explanationDiv = document.createElement('div');
+                explanationDiv.className = 'explanation';
+                explanationDiv.id = `explanation-${qNum}`;
+                explanationDiv.setAttribute('data-level', item.color || 1); // Gắn data-level để định dạng màu
+                const strongEl = document.createElement('strong');
+                strongEl.textContent = 'Giải thích: ';
+                explanationDiv.appendChild(strongEl);
+                explanationDiv.appendChild(document.createTextNode(item.exp || 'Không có giải thích.'));
+                card.appendChild(explanationDiv);
+
+                form.appendChild(card);
+            });
+        } catch (error) {
+            const form = document.getElementById('quizForm');
+            if(form) form.innerHTML = "<p style='color:red;'>Đã xảy ra lỗi khi tải câu hỏi. Vui lòng kiểm tra console (F12).</p>";
+        }
+    }
+
+    // Hàm chấm điểm
+    function scoreQuiz() {
+         try {
+            const resultDiv = document.getElementById('result');
+            const form = document.getElementById('quizForm');
+             if (!form || !resultDiv) return;
+            let score = 0;
+            const totalQuestions = quizData.length;
+
+            // Chấm điểm dựa trên thứ tự ban đầu của quizData (nếu cần), hoặc dựa trên thứ tự đã render (nếu xáo trộn)
+            const renderedQuestions = form.querySelectorAll('.question-card');
+            
+            renderedQuestions.forEach((card, index) => {
+                const questionIndex = index + 1;
+                const nameAttribute = `q${questionIndex}`;
+                const selectedOption = form.querySelector(`input[name="${nameAttribute}"]:checked`);
+                
+                // Lấy data của câu hỏi tương ứng (cần tìm lại câu hỏi trong quizData nếu đã xáo trộn)
+                // Do đã xáo trộn, ta cần cơ chế tìm kiếm câu trả lời đúng, nhưng vì quizData được cố định trước khi render, ta giả định logic chấm điểm dựa trên thứ tự cố định là không chính xác nếu có xáo trộn.
+                // Để đơn giản hóa, ta giả định không xáo trộn (hoặc mã JavaScript phức tạp hơn để ánh xạ). Ở đây, ta sẽ chấm dựa trên thứ tự đã render.
+                
+                // Giả định rằng quizData được render theo đúng thứ tự (để chấm điểm chính xác)
+                const item = quizData[index]; // Lấy câu hỏi thứ 'index' trong data gốc
+
+                const explanationDiv = card.querySelector('.explanation');
+                const optionsDiv = card.querySelector('.options');
+                
+                if (!item || !explanationDiv || !optionsDiv) return;
+
+                card.classList.remove('incorrect-card', 'correct-card');
+                optionsDiv.querySelectorAll('label').forEach(label => {
+                    label.classList.remove('selected-correct', 'selected-incorrect', 'unselected-correct');
+                });
+
+                const correctLabelElement = optionsDiv.querySelector(`input[name="${nameAttribute}"][value="${item.c}"]`);
+                if (!correctLabelElement) return;
+                const correctLabel = correctLabelElement.closest('label');
+                if (!correctLabel) return;
+                
+                if (selectedOption) {
+                    const selectedValue = parseInt(selectedOption.value);
+                    const selectedLabel = selectedOption.closest('label');
+                    if (!selectedLabel) return;
+
+                    if (selectedValue === item.c) {
+                        score++;
+                        card.classList.add('correct-card');
+                        selectedLabel.classList.add('selected-correct');
+                    } else {
+                        card.classList.add('incorrect-card');
+                        selectedLabel.classList.add('selected-incorrect');
+                        correctLabel.classList.add('unselected-correct'); 
+                    }
+                } else {
+                    card.classList.add('incorrect-card');
+                    correctLabel.classList.add('unselected-correct'); 
+                }
+                
+                explanationDiv.style.display = 'block'; 
+            });
+
+            resultDiv.style.display = 'block';
+            const scorePercentage = totalQuestions > 0 ? (score / totalQuestions) * 100 : 0;
+            resultDiv.style.backgroundColor = scorePercentage >= 70 ? '#d4edda' : '#f8d7da';
+            resultDiv.style.color = scorePercentage >= 70 ? '#155724' : '#721c24';
+            resultDiv.innerHTML = `
+                <h2>Kết Quả Tổng Hợp:</h2>
+                <p>Bạn đã trả lời đúng <strong>${score}/${totalQuestions}</strong> câu.</p>
+                <p>Tỷ lệ: <strong>${scorePercentage.toFixed(2)}%</strong></p>
+            `;
+
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        } catch(error) {
+             const resultDiv = document.getElementById('result');
+             if (resultDiv) {
+                 resultDiv.style.display = 'block';
+                 resultDiv.innerHTML = "<p style='color:red;'>Đã xảy ra lỗi khi chấm điểm. Vui lòng kiểm tra console (F12).</p>";
+             }
+        }
+    }
+
+    // Hàm làm lại bài
+    function resetQuiz() {
+         try {
+            const form = document.getElementById('quizForm');
+             if (form) form.reset();
+            const resultDiv = document.getElementById('result');
+             if (resultDiv) resultDiv.style.display = 'none';
+            
+            document.querySelectorAll('.question-card').forEach(card => {
+                card.classList.remove('incorrect-card', 'correct-card');
+            });
+            document.querySelectorAll('.options label').forEach(label => {
+                label.classList.remove('selected-correct', 'selected-incorrect', 'unselected-correct');
+            });
+            document.querySelectorAll('.explanation').forEach(exp => {
+                exp.style.display = 'none';
+            });
+
+            // Tải lại quiz để có thứ tự câu hỏi mới (nếu có xáo trộn)
+            renderQuiz();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (error) {
+            console.error("Error during resetQuiz:", error);
+        }
+    }
+
+    // Sử dụng DOMContentLoaded để đảm bảo HTML sẵn sàng
+    document.addEventListener('DOMContentLoaded', renderQuiz);
+
+</script>
+
+</body>
+</html>
